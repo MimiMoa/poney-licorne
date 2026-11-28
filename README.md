@@ -2,15 +2,14 @@
 
 Deux modèles **en une seule pièce, monochrome (à peindre)**, hauteur ~12 cm :
 
-1. **`my_little_poney_commissariat_120mm.stl`** — figurine style *My Little Pony* aux couleurs du
-   Commissariat des Armées : grosse tête ronde, grands yeux, corps barillet, crinière et queue
-   épaisses, **selle-bande autour du corps avec « COMMISSARIAT / DES ARMÉES » en relief sur les
-   deux flancs** (avec l'accent du É), étoiles en relief sur les flancs (cutie mark), corne de
-   licorne en souvenir du « poney licorne » (facilement retirable : voir `scripts/build_mlp.py`).
+1. **`my_little_poney_commissariat_120mm.stl`** — figurine style *My Little Pony* : grosse tête
+   ronde, grands yeux, corps barillet, crinière et queue épaisses, **selle-bande autour du corps
+   avec « COMMISSARIAT » en relief sur les deux flancs**, étoiles en relief sur les flancs
+   (cutie mark).
 2. **`poney_licorne_relief_120mm.stl`** — relief plat fidèle à l'image d'origine (champ de hauteur,
    dos plat, texte en relief sur la bande de poitrine).
 
-## Modèle principal : le poney MLP
+## Modèle principal : la figurine MLP
 
 | Fichier | Description |
 |---|---|
@@ -22,27 +21,22 @@ Deux modèles **en une seule pièce, monochrome (à peindre)**, hauteur ~12 cm :
 | `previews/mlp_tete_gauche.png` | Gros plan de la tête |
 | `scripts/build_mlp.py` | Script de génération (numpy, trimesh + manifold3d, shapely, matplotlib) |
 
-- Dimensions : **87 × 40 × 120 mm** (hauteur 12 cm), volume ~86 cm³
+- Dimensions : **92 × 42 × 120 mm** (hauteur 12 cm), volume ~86 cm³
 - Une seule pièce, watertight, manifold ; pose debout sur les 4 pattes, pieds aplis au sol
-- Texte en relief **sur les deux flancs de la selle**, saillie ~1,5 mm, « DES ARMÉES » avec accent
+- « COMMISSARIAT » en relief **sur les deux flancs de la selle**, une seule ligne de ~26 mm,
+  lettres de ~5,5 mm, saillie ~1,5 mm
 - Yeux en relief (saillie 2 mm) avec pupilles, narines creusées, crinière/queue volumineuses
-
-### Guide de peinture (couleurs du Commissariat des Armées)
-
-| Zone | Couleur |
-|---|---|
-| Corps, tête, pattes | Blanc |
-| Crinière, queue | Bleu |
-| Selle | Bleu foncé |
-| Texte « COMMISSARIAT DES ARMÉES » | Or |
-| Étoiles des flancs, corne | Or |
-| Museau (optionnel) | Rose |
 
 ### Impression
 
 - Poser debout sur les pattes ; supports recommandés sous le museau et la queue.
-- Hauteur de couche : 0,12–0,16 mm ; buse 0,4 mm suffisante (lettres ~3–4 mm, traits ≥ 0,8 mm).
-- Peindre la selle puis les lettres à la main ou au marqueur doré.
+- Hauteur de couche : 0,12–0,16 mm ; buse 0,4 mm suffisante (lettres 5,5 mm, traits ≥ 0,8 mm).
+
+### Personnalisation
+
+Dans `scripts/build_mlp.py` : le texte (`text_polys("COMMISSARIAT", 26.0)`), sa position
+(`place_xz(..., 2.0, 55.0)`), la saillie (`BAND_ADD`) et la hauteur cible (`TARGET_H`) sont
+paramétrés en tête de section.
 
 ## Second modèle : relief fidèle à l'image
 
@@ -56,7 +50,8 @@ Deux modèles **en une seule pièce, monochrome (à peindre)**, hauteur ~12 cm :
 
 - Dimensions : 118 × 119 × 20,6 mm ; dos plat (pose à plat, sans supports)
 - Fidélité : IoU de la projection du STL vs silhouette extraite ≈ 0,90
-- Texte : lettres ~2,8 mm, saillie 2,2 mm — buse fine (0,25–0,4 mm) recommandée
+- Texte « COMMISSARIAT DES ARMÉES » : lettres ~2,8 mm, saillie 2,2 mm — buse fine (0,25–0,4 mm)
+  recommandée
 
 ## Regénérer
 

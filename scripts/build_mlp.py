@@ -65,12 +65,6 @@ for x, tilt in ((25, 20), (36, -20)):
     ear.apply_translation((x, 0, 106.5))
     parts.append(ear)
 
-# ---- horn ----
-horn = trimesh.creation.cone(radius=3.4, height=17, sections=32)
-horn.apply_transform(trimesh.transformations.rotation_matrix(np.radians(10), (0, -1, 0)))
-horn.apply_translation((30.5, 0, 106))
-parts.append(horn)
-
 # ---- eyes ----
 for sy in (1, -1):
     parts.append(ellipsoid((37, 10.8*sy, 97.5), (6, 2.8, 7.5)))
@@ -164,10 +158,9 @@ BAND_ADD = 5.0
 trim_c = BARREL_C
 trim_r = (26 + BAND_ADD, 16 + BAND_ADD, 17 + BAND_ADD)
 
-l1 = place_xz(text_polys("COMMISSARIAT", 23.0), 2.0, 58.3)
-l2 = place_xz(text_polys("DES ARMÉES", 18.5), 2.0, 52.6)
-text_plus = relief_solid(mirror_x(l1 + l2), 22.0, 18.0, trim_c, trim_r)
-text_minus = relief_solid(l1 + l2, -4.0, 18.0, trim_c, trim_r)
+l1 = place_xz(text_polys("COMMISSARIAT", 26.0), 2.0, 55.0)
+text_plus = relief_solid(mirror_x(l1), 22.0, 18.0, trim_c, trim_r)
+text_minus = relief_solid(l1, -4.0, 18.0, trim_c, trim_r)
 parts.append(text_plus)
 parts.append(text_minus)
 
