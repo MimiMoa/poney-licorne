@@ -14,12 +14,14 @@ Deux modèles **en une seule pièce, monochrome (à peindre)**, hauteur ~12 cm :
 | Fichier | Description |
 |---|---|
 | `stl/my_little_poney_commissariat_120mm.stl` | La figurine, une seule pièce, étanche (watertight) |
-| `previews/mlp_trois_quarts.png` | Rendu trois-quarts |
-| `previews/mlp_profil.png` / `mlp_face.png` / `mlp_dos.png` | Profil, face, dos |
-| `previews/mlp_selle_gauche.png` / `mlp_selle_droite.png` | Gros plans de la selle et du texte |
+| `previews/mlp_rendu_heros.png` | **Rendu couleur** (vue principale) |
+| `previews/mlp_rendu_selle.png` | Rendu couleur gros plan : texte or sur la selle |
+| `previews/mlp_rendu_profil.png` / `mlp_rendu_face.png` | Rendus couleur profil et face |
+| `previews/mlp_trois_quarts.png` | Rendu technique trois-quarts (gris) |
+| `previews/mlp_profil.png` / `mlp_face.png` / `mlp_dos.png` | Rendus techniques (gris) |
 | `previews/mlp_selle_profondeur.png` | Carte de profondeur : les lettres ressortent de la bande |
-| `previews/mlp_tete_gauche.png` | Gros plan de la tête |
-| `scripts/build_mlp.py` | Script de génération (numpy, trimesh + manifold3d, shapely, matplotlib) |
+| `scripts/build_mlp.py` | Génération du STL (numpy, trimesh + manifold3d, shapely) |
+| `scripts/render_mlp_img.py` | Rendus couleur (même géométrie, couleurs affectées par pièce) |
 
 - Dimensions : **92 × 42 × 120 mm** (hauteur 12 cm), volume ~86 cm³
 - Une seule pièce, watertight, manifold ; pose debout sur les 4 pattes, pieds aplis au sol
@@ -58,6 +60,7 @@ paramétrés en tête de section.
 ```bash
 pip install numpy scipy scikit-image shapely trimesh manifold3d pillow matplotlib
 python3 scripts/build_mlp.py          # figurine MLP (STL + aperçus)
+python3 scripts/render_mlp_img.py     # rendus couleur (PNG)
 python3 scripts/build_heightfield.py  # relief fidèle à l'image (STL + aperçus)
 ```
 
